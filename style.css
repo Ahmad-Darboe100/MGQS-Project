@@ -1,0 +1,250 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: white;
+}
+.navbar{
+    background-color: lightskyblue;
+    position: relative;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+}
+.nav-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    font-size: 1.2rem;
+    padding: 0.8rem 0;
+}
+
+.menu-btn{
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+}
+.nav-links ul{
+    display: none;
+}
+.nav-links ul li{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.nav-links ul li a{
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+.nav-links ul li button{
+    background-color: rgb(58, 198, 245);
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.nav-links ul li button a{
+    text-decoration: none;
+    color: black;
+}
+.nav-links ul li button a:hover{
+    color: white;
+}
+@media screen and (max-width: 1366px){
+    .menu-btn{
+        display: block;
+    }
+    .nav-links ul{
+        display: none;
+        gap: 1.5rem;
+        top: 100%;
+        left: 0;
+        border: none;
+        width: 20%;
+        height: 91.8vh;
+        background-color: lightskyblue;
+        padding: 1rem 2rem;
+    }
+    .nav-links.open ul{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        flex-direction: column;
+    }
+}
+.nav-icons{
+    display: flex;
+    gap: 2rem;
+}
+.nav-icons button{
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+.nav-icons button i{
+    font-size: 1.4rem;
+}
+form h1{
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+form label{
+    display: flex;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+form #fullname{
+    width: 88.5%;
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+form .account-type{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+form .account-type input{
+    display: inline-block;
+    cursor: pointer;
+    margin: 0 0.12rem 0.5rem 0.12rem;
+    border: 1px solid #ccc;
+}
+form .btn{
+    background-color: rgb(58, 198, 245);
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: block;
+    margin: 0 auto;
+}
+form .btn:hover{
+    background-color: rgb(0, 123, 255);
+    color: black;
+}
+
+.plus-btn{
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.plus-btn:hover{
+    color: white;
+    transform: rotate(45deg);
+}
+.overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+.overlay.active{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.popup-box{
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 5px;
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+input.amount-input::-webkit-outer-spin-button,
+input.amount-input::-webkit-inner-spin-button,
+input#totalAmount::-webkit-outer-spin-button,
+input#totalAmount::-webkit-inner-spin-button{
+  -webkit-appearance: none;
+  margin: 0;
+}
+input.amount-input, input#totalAmount[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.amount-input, #totalAmount{
+    padding: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+}
+.hero{
+    background-color: solid white;
+}
+.transaction{
+    background-color: lightskyblue;
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+}
+.transaction-btn{
+    padding: 0.35rem 0.7rem;
+    font-size: 1rem;
+    background-color: white;
+    color: black;
+    border-radius: 35%;
+    cursor: pointer;
+    border: none;
+}
+.transaction-btn.active{
+    background-color: lightskyblue;
+    color: white;
+    border: 1px solid white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.account-detail{
+    display: none;
+    padding: 0.4rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.account-detail.active{
+    display: block;
+    background-color: lightskyblue;
+    text-align: center;
+    color: white;
+    border: 3px solid white;
+    animation: fadeIn 0.2s ease-in-out;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.detail{
+    display: none;
+}
+.detail.active{
+    display: flex;
+    flex-direction: row;
+    color: black;
+    justify-content: space-around;
+    gap: 3rem;
+    padding: 0.7rem;
+}
+
+
