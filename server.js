@@ -1,1 +1,2 @@
-const name = "Irfan"
+const name = "Irfan";
+const lastName = "Darboe";
