@@ -3,7 +3,7 @@ const navLinks = document.querySelector('.nav-links');
 const icon = document.querySelector('i');
 
 menuBtn.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("active");
     icon.classList.toggle("fa-bars", !isOpen);
     icon.classList.toggle("fa-xmark", isOpen);
     menuBtn.setAttribute("aria-expanded", isOpen);
@@ -51,7 +51,7 @@ transBtns.forEach(transbtn => {
         transactions.forEach(transaction => transaction.classList.remove('active'));
         if (!isAlreadyOpen) {
             transbtn.classList.add('active');
-            document.querySelectorAll(`[data-target="${target}"]`).forEach(el => {
+            document.querySelectorAll(`[data-target="${target}"], .detail[data-target="${target}"]`).forEach(el => {
             el.classList.add('active');
         });
     }
