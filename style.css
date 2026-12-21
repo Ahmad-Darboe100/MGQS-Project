@@ -9,7 +9,11 @@ body{
 }
 .navbar{
     background-color: lightskyblue;
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
     border: none;
     display: flex;
     align-items: center;
@@ -35,6 +39,14 @@ body{
 }
 .nav-links ul{
     display: none;
+    gap: 1.5rem;
+    top: 100%;
+    left: 0;
+    border: none;
+    width: 20%;
+    height: 91.8vh;
+    background-color: lightskyblue;
+    padding: 1rem 2rem;
 }
 .nav-links ul li{
     list-style: none;
@@ -45,6 +57,13 @@ body{
 .nav-links ul li a{
     text-decoration: none;
     font-size: 1.1rem;
+}
+.nav-links.active ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    flex-direction: column;
 }
 .nav-links ul li button{
     background-color: rgb(58, 198, 245);
@@ -64,23 +83,7 @@ body{
     .menu-btn{
         display: block;
     }
-    .nav-links ul{
-        display: none;
-        gap: 1.5rem;
-        top: 100%;
-        left: 0;
-        border: none;
-        width: 20%;
-        height: 91.8vh;
-        background-color: lightskyblue;
-        padding: 1rem 2rem;
-    }
     .nav-links.active ul{
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: absolute;
-        flex-direction: column;
         flex-wrap: wrap;
     }
     .transaction{
@@ -204,6 +207,7 @@ input.amount-input, input#totalAmount[type="number"] {
     justify-content: center;
     align-items: center;
     gap: 0.7rem;
+    margin-top: 3.4rem;
 }
 .transaction-btn{
     padding: 0.35rem 0.7rem;
@@ -246,7 +250,7 @@ input.amount-input, input#totalAmount[type="number"] {
     }
 }
 .transaction-area{
-    height: 89.4vh;
+    height: 92.4vh;
 }
 .detail{
     display: none;
@@ -269,6 +273,10 @@ footer{
     background-color: rgb(240, 241, 241);
     display: flex;
     justify-content: center;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    left: 0;
 }
 .update-btn{
     text-align: center;
@@ -278,7 +286,7 @@ footer{
     border: none;
     background-color: lightskyblue;
     cursor: pointer;
-    width: 100%;
+    width: 90%;
 }
 .update-btn a{
     text-decoration: none;
